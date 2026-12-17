@@ -14,5 +14,5 @@
 | `dev_clamp/` | rem + clamp（固定は `rm()`、可変は `clamp(48, 64, sp)`） |
 | `dev/` | px 固定レイアウト |
 | `wordpress初期設定/` | WP テーマ PHP 雛形 |
-| `prompts/` | Figma / Playwright / alt 属性 等の AI 依頼テンプレート |
+| `prompts/` | Figma / Playwright / alt 属性 / 空セレクタ 等の AI 依頼テンプレート |
 | `.cursor/rules/` | AI 用コーディング規約 |

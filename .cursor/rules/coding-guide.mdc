@@ -15,6 +15,8 @@ FLOCSS + BEM 設計、Gulp + Webpack ビルド、SP ファーストのレスポ�
 > 特定の UI パターン（ドロワー・モーダル・アコーディオン・タブ・グリッドレスポンシブ・WP 初期設定詳細・スニペット準拠マークアップ例）は **`coding-patterns.mdc`** に分離。該当する実装をする時は自動的に参照される。
 >
 > 画像の alt 属性の自動入力は **`alt-attributes.mdc`**（依頼時に自動参照）。判定ルールの正本は **`prompts/alt-attributes.md`**。
+>
+> SCSS の空セレクタ出力は **`scss-selectors.mdc`**（依頼時に自動参照）。ルールの正本は **`prompts/scss-selectors.md`**。
 
 ---
 
