@@ -23,6 +23,7 @@
 - [Playwright MCP（WordPress 管理画面）](#playwright-mcpwordpress-管理画面)
 - [Figma MCP + Playwright MCP](#figma-mcp--playwright-mcp)
 - [画像の alt 属性（AI）](#画像の-alt-属性ai)
+- [SCSS の空セレクタ（AI）](#scss-の空セレクタai)
 - [`.cursor/rules/` の中身](#cursorrules-の中身)
 - [クイックリファレンス](#クイックリファレンス)
 
@@ -52,7 +53,7 @@ GULP（金庫）  →  コピー  →  案件フォルダ（作業机）
 | **`dev/`** | px 固定レイアウト用 Gulp 環境 | リキッドも clamp も使わない案件 |
 | **`wordpress初期設定/`** | WP テーマ用 PHP 雛形（`404.php` / `_p-404.scss` 同梱） | WP 案件開始時 |
 | **`.cursor/rules/`** | AI 用コーディング規約 | Cursor で GULP / テーマを開いたとき |
-| **`prompts/`** | Figma / Playwright / alt 属性 / コードレビュー 等の AI 依頼テンプレート | WP 管理画面・Figma 連携・alt・レビューを AI に任せるとき |
+| **`prompts/`** | Figma / Playwright / alt 属性 / コードレビュー / 空セレクタ 等の AI 依頼テンプレート | WP 管理画面・Figma 連携・alt・レビュー・空セレクタを AI に任せるとき |
 | **`案件開始フロー.md`** | 案件開始時の手順 | 新規案件のセットアップ |
 | **`公開・移行フロー.md`** | 本番公開・移行時の手順 | AIOM エクスポート前 |
 | **`GUIDE.md`** | このファイル | 着手後のコーディング |
@@ -273,6 +274,7 @@ cf7-submit
 | | **WP 管理画面操作**（Playwright MCP・依頼時のみ） |
 | | **画像の alt 入力**（パスから画像を見て書き込む・依頼時のみ） |
 | | **コードレビュー**（「レビューして」・結果は `QUALITY_CHECK.md`） |
+| | **SCSS の空セレクタ**（クラス名から Element / Modifier を抽出し、空ルールだけ追加） |
 
 **依頼例:**
 ```
@@ -281,6 +283,7 @@ js_drawer の JS だけ作って。
 alt入れて。front-page.php を対象に。
 このフォルダ全体の alt をルールに従って入力して。
 レビューして。
+p-header の空セレクタを出して。
 ```
 
 **避ける:** 「トップ全部作って」
@@ -341,6 +344,17 @@ Figma から文言・ページ名・スラッグを取得し、コード入力�
 
 ---
 
+## SCSS の空セレクタ（AI）
+
+クラス名から Element と Modifier を抜き、対応する `_クラス名.scss` に空のセレクタだけ足すとき → **`prompts/scss-selectors.md`**。ルールの正本。
+
+1. 案件のサイト（テーマ / LP）を開く
+2. クラス名を指定して「**p-header の空セレクタを出して**」と言う
+3. 既存の `@use` と既存の CSS は残し、未記述のセレクタだけ追加する
+4. 別 Block・ユーティリティ・JS 用クラスは入れない
+
+---
+
 ## `.cursor/rules/` の中身
 
 | ファイル | 用途 |
@@ -350,6 +364,7 @@ Figma から文言・ページ名・スラッグを取得し、コード入力�
 | `alt-attributes.mdc` | 画像 alt の自動入力（「alt入れて」のとき自動参照。正本は `prompts/alt-attributes.md`） |
 | `ai-workflow.mdc` | 手書き優先・AI 依頼方針 |
 | `code-review.mdc` | 「レビューして」のとき自動参照。正本は `prompts/code-review.md` |
+| `scss-selectors.mdc` | クラス名から空セレクタを出すとき自動参照。正本は `prompts/scss-selectors.md` |
 
 テーマフォルダだけ Cursor で開いている場合は、`.cursor/rules/` をテーマ側にコピーしてください。
 
@@ -371,5 +386,6 @@ WP 管理画面（AI）   → prompts/wp-admin-playwright.md
 Figma + 表示確認   → prompts/figma-playwright.md
 画像 alt（AI）      → prompts/alt-attributes.md
 レビュー（AI）      → prompts/code-review.md
+空セレクタ（AI）    → prompts/scss-selectors.md
 着手後・忘れた      → この GUIDE.md
 ```
